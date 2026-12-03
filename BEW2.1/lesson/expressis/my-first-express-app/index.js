@@ -36,6 +36,8 @@ app.use((req, res, next) => {
 // Router-Level Middleware
 // Will be written in routers -> check api.js
 
+app.use(express.urlencoded({ extended: true }));
+
 // Request -> What comes in
 // Response -> What goes out
 
