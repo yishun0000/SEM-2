@@ -10,6 +10,23 @@ app.use((req, res, next) => {
   console.log(`Request method: ${req.method}, Request URL: ${req.url}`);
   next();
 });
+app.use((req, res, next) => {
+  console.log("Middleware 1");
+  next();
+});
+app.use((req, res, next) => {
+  console.log("Middleware 2");
+  next();
+});
+
+// Aplication Level Middleware
+app.use((req, res, next) => {
+  console.log("Time: ", Date.now())
+  next()
+}) // This middleware is application level, because it is written at the root app file, it will run no matter what route is being accessed
+
+// Router-Level Middleware
+// Will be written in routers -> check api.js
 
 // Request -> What comes in
 // Response -> What goes out
