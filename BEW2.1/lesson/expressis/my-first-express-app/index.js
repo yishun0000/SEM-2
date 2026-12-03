@@ -44,6 +44,10 @@ app.get("/", (req, res) => {
   res.send("Home Page Route");
 });
 
+app.post("/", (req, res) => {
+  res.send(`Message received: ${req.body.msg}`);
+});
+
 // Route Parameters
 app.get("/users/:userId", (req, res) => {
   res.send(`User ID: ${req.params.userId}`);
