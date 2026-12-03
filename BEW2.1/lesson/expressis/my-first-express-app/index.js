@@ -15,10 +15,12 @@ app.use((req, res, next) => {
 
 // Define a route
 app.get("/", (req, res) => {
-  res.send("Hello World!");
+  res.send("Home Page Route");
 });
-app.get("/hello", (req, res) => {
-  res.send("With a slash Hello");
+
+// Route Parameters
+app.get("/users/:userId", (req, res) => {
+  res.send(`User ID: ${req.params.userId}`);
 });
 
 // Start the server
