@@ -1,5 +1,6 @@
 // Import the express module
 const express = require("express");
+const apiRoutes = require("./routes/api");
 
 // Create an instance of express
 const app = express();
@@ -22,6 +23,8 @@ app.get("/", (req, res) => {
 app.get("/users/:userId", (req, res) => {
   res.send(`User ID: ${req.params.userId}`);
 });
+
+app.use("/api", apiRoutes);
 
 // Start the server
 const port = 5000;
