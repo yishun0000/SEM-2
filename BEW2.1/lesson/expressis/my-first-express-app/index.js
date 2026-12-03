@@ -10,6 +10,9 @@ app.use((req, res, next) => {
   next();
 });
 
+// Request -> What comes in
+// Response -> What goes out
+
 // Define a route
 app.get("/", (req, res) => {
   res.send("Hello World!");
