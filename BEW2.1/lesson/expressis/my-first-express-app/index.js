@@ -5,6 +5,14 @@ const apiRoutes = require("./routes/api");
 // Create an instance of express
 const app = express();
 
+// This will allow your express app to accepct incoming body as json
+// app.use(express.json())
+app.use(express.json());
+
+// WILL COME OUT IN EXAM
+app.use(express.static("public"));
+// Useful if your express app only serve files
+
 // Define a middleware function
 app.use((req, res, next) => {
   console.log(`Request method: ${req.method}, Request URL: ${req.url}`);
@@ -21,9 +29,9 @@ app.use((req, res, next) => {
 
 // Aplication Level Middleware
 app.use((req, res, next) => {
-  console.log("Time: ", Date.now())
-  next()
-}) // This middleware is application level, because it is written at the root app file, it will run no matter what route is being accessed
+  console.log("Time: ", Date.now());
+  next();
+}); // This middleware is application level, because it is written at the root app file, it will run no matter what route is being accessed
 
 // Router-Level Middleware
 // Will be written in routers -> check api.js
