@@ -41,6 +41,17 @@ app.use(express.urlencoded({ extended: true }));
 // Request -> What comes in
 // Response -> What goes out
 
+// Error Handling Middleware
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send("Something broke!");
+});
+
+app.get("/error", (req, res, next) => {
+  const err = new Error("Oh no! Something went wrong.");
+  next(err);
+});
+
 // Define a route
 app.get("/", (req, res) => {
   res.send("Home Page Route");
