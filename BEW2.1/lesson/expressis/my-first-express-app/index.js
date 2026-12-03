@@ -1,17 +1,25 @@
-// Import the express modules
+// Import the express module
 const express = require("express");
 
 // Create an instance of express
 const app = express();
 
-// dEFINE A ROUTE
-app.get("/", (req, res) => res.send("Hello world"));
+// Define a middleware function
+app.use((req, res, next) => {
+  console.log(`Request method: ${req.method}, Request URL: ${req.url}`);
+  next();
+});
+
+// Define a route
+app.get("/", (req, res) => {
+  res.send("Hello World!");
+});
 app.get("/hello", (req, res) => {
   res.send("With a slash Hello");
 });
 
-// Start the sever
-const port = 3000;
+// Start the server
+const port = 5000;
 app.listen(port, () => {
-  console.log("Sever is running at http://localhost:$(port)");
+  console.log(`Server is running at http://localhost:${port}`);
 });
