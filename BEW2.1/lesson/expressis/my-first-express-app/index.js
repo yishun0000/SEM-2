@@ -6,6 +6,9 @@ const app = express();
 
 // dEFINE A ROUTE
 app.get("/", (req, res) => res.send("Hello world"));
+app.get("/hello", (req, res) => {
+  res.send("With a slash Hello");
+});
 
 // Start the sever
 const port = 3000;
