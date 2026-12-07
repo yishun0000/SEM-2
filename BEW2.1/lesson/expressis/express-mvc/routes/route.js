@@ -4,3 +4,5 @@ const controller = require("..controllers/controller"); // Import the controller
 
 router.get("/", controller.homePage);
 router.get("/about", controller.aboutPage);
+
+module.exports = router;
