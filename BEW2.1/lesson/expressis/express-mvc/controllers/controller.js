@@ -1,7 +1,7 @@
 exports.homePage = function (req, res) {
   res.send("Welcome to the Home Page");
 };
-exports.aboutPage = function (req, res) {
+exports.aboutPage = (req, res) => {
   res.send("Welcome to the About Page");
 };
 
