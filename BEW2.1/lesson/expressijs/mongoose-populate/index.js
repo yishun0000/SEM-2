@@ -38,6 +38,8 @@ mongoose
     console.log("MongoDB Connected");
     app.listen(PORT, async () => {
       getAllBlog();
+      saveNewBlogError();
+      findBlogWithError();
       console.log(`Server is listening at http://localhost:${PORT}`);
     });
   })
