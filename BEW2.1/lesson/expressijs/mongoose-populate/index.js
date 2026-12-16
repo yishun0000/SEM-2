@@ -7,7 +7,7 @@ const app = express();
 const PORT = 3000;
 
 const getAllBlog = async () => {
-  const blogPost = await Blog.findById("6b21ef57a6ae00a25cc2e71c").populate(
+  const blogPost = await Blog.findById("6b21ef543ed2f31bccea8f4e").populate(
     "comments",
   );
   console.log(blogPost);
