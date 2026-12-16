@@ -7,7 +7,9 @@ const app = express();
 const PORT = 3000;
 
 const getAllBlog = async () => {
-  const blogPost = await Blog.findById("6b21ef543ed2f31bccea8f4e");
+  const blogPost = await Blog.findById("6b21ef57a6ae00a25cc2e71c").populate(
+    "comments",
+  );
   console.log(blogPost);
 };
 
@@ -29,7 +31,6 @@ const findBlogWithError = async () => {
     console.log(err);
   }
 };
-
 mongoose
   .connect(
     "mongodb+srv://yishunnigel26n_db_user:gsVsmXl16Rh3NTwg@b-19-shun.e5yoaxr.mongodb.net/mongoose-population",
