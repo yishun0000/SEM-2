@@ -2,7 +2,10 @@ const { Schema, model } = require("mongoose");
 
 const BlogSchema = new Schema({
   title: String,
-  author: String,
+  author: {
+    type: String,
+    require: true,
+  },
   content: String,
   comments: [
     {
