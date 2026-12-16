@@ -7,10 +7,18 @@ const app = express();
 const PORT = 3000;
 
 const getAllBlog = async () => {
-  const blogPost = await Blog.findById("6b21ef543ed2f31bccea8f4e").populate(
-    "comments",
-  );
+  const blogPost = await Blog.findById("6b21ef543ed2f31bccea8f4e");
   console.log(blogPost);
+};
+
+const saveNewBlogError = async () => {
+  const newBlogWithError = new Blog({
+    title: 123,
+  });
+  newBlogWithError
+    .save()
+    .then(() => console.log("Blog post saved!"))
+    .catch((e) => console.log(e));
 };
 
 mongoose
