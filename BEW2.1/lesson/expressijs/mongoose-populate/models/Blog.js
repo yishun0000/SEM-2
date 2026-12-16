@@ -4,7 +4,7 @@ const BlogSchema = new Schema({
   title: String,
   author: {
     type: String,
-    require: true,
+    required: true,
   },
   content: String,
   comments: [
@@ -14,14 +14,13 @@ const BlogSchema = new Schema({
     },
   ],
 });
-
 BlogSchema.pre("save", function (next) {
-  console.log("A new blog post id ABOUt to be saved");
+  console.log("A new blog post is about to be saved");
   next();
 });
 
 BlogSchema.post("save", function (next) {
-  console.log("Anew blog post HAS BEEN saved");
+  console.log("A new blog post HAS BEEN saved");
   next();
 });
 
