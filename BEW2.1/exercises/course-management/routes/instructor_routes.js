@@ -1,5 +1,5 @@
 const express = require("express");
-const instructor_controller = require("../conr=trollers/instructor_controller");
+const instructor_controller = require("../controller/instructor_controller");
 
 const router = express.Router();
 
