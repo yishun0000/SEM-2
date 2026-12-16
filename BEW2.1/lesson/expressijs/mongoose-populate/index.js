@@ -21,6 +21,15 @@ const saveNewBlogError = async () => {
     .catch((e) => console.log(e));
 };
 
+const findBlogWithError = async () => {
+  try {
+    const blogWithError = await Blog.findOne({ title: "Non-Existent Article" });
+    console.log(blogWithError);
+  } catch (err) {
+    console.log(err);
+  }
+};
+
 mongoose
   .connect(
     "mongodb+srv://yishunnigel26n_db_user:gsVsmXl16Rh3NTwg@b-19-shun.e5yoaxr.mongodb.net/mongoose-population",
