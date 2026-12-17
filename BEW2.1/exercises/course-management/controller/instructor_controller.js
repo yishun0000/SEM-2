@@ -7,5 +7,6 @@ exports.createInstructor = async (req, res) => {
 };
 
 exports.updateInstructor = async (req, res) => {
-  const instructor = req.param.id;
+  const instructorId = req.param.id;
+  const instructor = await Instructor.findById(instructorId);
 };
