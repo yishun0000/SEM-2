@@ -5,3 +5,7 @@ exports.createInstructor = async (req, res) => {
   newInstructor.save();
   res.json(newInstructor);
 };
+
+exports.updateInstructor = async (req, res) => {
+  const instructor = req.param.id;
+};
