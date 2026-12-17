@@ -10,7 +10,7 @@ router.get("/:id", instructor_controller.getInstructorById);
 
 router.post("/", instructor_controller.createInstructor);
 
-router.put("/:id", instructor_controller.createInstructor);
+router.put("/:id", instructor_controller.updateInstructor);
 
 router.delete("/:id", instructor_controller.deleteInstructor);
 

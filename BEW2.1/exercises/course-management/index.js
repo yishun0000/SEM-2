@@ -7,6 +7,11 @@ const PORT = 3000;
 
 app.use("/instructor", instructor_routes);
 
+// app.post("/instructor", (req, res) => {
+//     console.log(req.body)
+//     res.json(req.body)
+// })
+
 mongoose
   .connect(
     "mongodb+srv://yishunnigel26n_db_user:gsVsmXl16Rh3NTwg@b-19-shun.e5yoaxr.mongodb.net/course-management",

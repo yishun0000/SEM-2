@@ -1,8 +1,9 @@
 const Instructor = require("../models/Instructor");
 
 exports.createInstructor = async (req, res) => {
+  console.log(req.body);
   const newInstructor = new Instructor(req.body);
-  newInstructor.save();
+  await newInstructor.save();
   res.json(newInstructor);
 };
 
