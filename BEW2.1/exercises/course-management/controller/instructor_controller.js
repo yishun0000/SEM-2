@@ -1,55 +1,35 @@
-const Course = require("../models/Course");
 const Instructor = require("../models/Instructor");
-
-exports.createCourse = async (req, res) => {
-  const newCourse = new Course(req.body);
-  await newCourse.save();
-
-  const instructorId = req.body.instructor;
-
-  const coursesTaughtByInstructor = await Course.find({
-    instructor: instructorId,
-  }); // Find all courses taught by same instructor
-  const numberOfCourses = coursesTaughtByInstructor.length; // Get the number of courses
-
-  const instructor = await Instructor.findById(instructorId); // Find the instructor
-  instructor.coursesTaught = numberOfCourses; // Update his number of courses taught based on latest number
-  res.json(newCourse);
+exports.createInstructor = async (req, res) => {
+  console.log(req.body);
+  const newInstructor = new Instructor(req.body);
+  await newInstructor.save();
+  res.json(newInstructor);
 };
-
-exports.updateCourse = async (req, res) => {
-  const courseId = req.params.id;
-  const course = await Course.findById(courseId);
-
-  const {
-    title,
-    instructor: instructorId,
-    startDate,
-    endDate,
-    subject,
-    description,
-    enrollmentCount,
-  } = req.body;
-
-  if (title !== undefined) course.title = title;
-  if (startDate !== undefined) course.startDate = startDate;
-  if (endDate !== undefined) course.endDate = endDate;
-  if (subject !== undefined) course.subject = subject;
-  if (description !== undefined) course.description = description;
-  if (enrollmentCount !== undefined) course.enrollmentCount = enrollmentCount;
-  if (instructorId !== undefined) course.instructor = instructor;
-
-  course.save();
-
-  if (instructorId !== undefined) {
-    const coursesTaughtByInstructor = await Course.find({
-      instructor: instructorId,
-    }); // Find all courses taught by same instructor
-    const numberOfCourses = coursesTaughtByInstructor.length; // Get the number of courses
-
-    const instructor = await Instructor.findById(instructorId); // Find the instructor
-    instructor.coursesTaught = numberOfCourses; // Update his number of courses taught based on latest number
-    await instructor.save();
-  }
-  res.json(course);
+exports.updateInstructor = async (req, res) => {
+  const instructorId = req.params.id;
+  const instructor = await Instructor.findById(instructorId);
+  const { name, qualification, profile, coursesTaught } = req.body;
+  if (name !== undefined) instructor.name = name;
+  if (qualification !== undefined) instructor.qualification = qualification;
+  if (profile !== undefined) instructor.profile = profile;
+  if (coursesTaught !== undefined) instructor.coursesTaught = coursesTaught;
+  instructor.save();
+  res.json(instructor);
+};
+exports.deleteInstructor = async (req, res) => {
+  const instructorId = req.params.id;
+  const deletedInstructor = await Instructor.findByIdAndDelete(instructorId);
+  const remainingInstructors = await Instructor.find();
+  const response = {
+    message: "Instructor Deleted",
+    deletedInstructor: deletedInstructor,
+    remainingInstructors: remainingInstructors,
+  };
+  res.json(response);
+};
+exports.getInstructors = async (req, res) => {
+  res.json(await Instructor.find());
+};
+exports.getInstructorById = async (req, res) => {
+  res.json(await Instructor.findById(req.params.id));
 };
