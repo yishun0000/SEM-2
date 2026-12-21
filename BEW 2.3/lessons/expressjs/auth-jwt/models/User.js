@@ -21,12 +21,11 @@ const UserSchema = new Schema({
   },
 });
 
-UserSchema.pre("save", (next) => {
+UserSchema.pre("save", function (next) {
   if (!this.isModified("password")) {
-    return next();
+    return;
   }
   this.password = bcrypt.hashSync(this.password, 10); // replaces the password user input -> into a hashed string
-  next();
 });
 
 UserSchema.methods.comparePassword = (password) => {
