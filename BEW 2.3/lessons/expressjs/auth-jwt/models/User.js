@@ -25,7 +25,7 @@ UserSchema.pre("save", (next) => {
   if (!this.isModified("password")) {
     return next();
   }
-  this.password = bcrypt.hashSync(this.password, 10);
+  this.password = bcrypt.hashSync(this.password, 10); // replaces the password user input -> into a hashed string
   next();
 });
 
