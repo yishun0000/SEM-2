@@ -1,5 +1,6 @@
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
+require("dotenv").config();
 
 exports.register = async (req, res) => {
   try {
@@ -14,6 +15,12 @@ exports.register = async (req, res) => {
 exports.login = async (req, res) => {
   try {
     const user = await User.findOne({ username: req.body.username });
+    if (!user || !user.comparePassword(req.body.password)) {
+      throw new Error("Invalid username or password!");
+    }
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, {
+      expiresIn: "1d",
+    });
   } catch (err) {
     res.status(400).json({ error: err.message });
   }
