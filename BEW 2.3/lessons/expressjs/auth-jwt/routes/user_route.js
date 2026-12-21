@@ -3,6 +3,8 @@ const user_controller = require("../controllers/user_controller");
 
 const router = express.Router();
 
+router.use(express.json());
+
 router.post("/register", user_controller.register);
 router.post("/login", user_controller.login);
 
