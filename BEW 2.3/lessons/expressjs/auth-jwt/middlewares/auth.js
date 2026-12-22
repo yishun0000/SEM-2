@@ -15,15 +15,3 @@ module.exports = async (req, res, next) => {
     res.status(401).json({ error: "Not authorized" });
   }
 };
-
-exports.me = async (req, res) => {
-  try {
-    const user = await User.findById(req, user);
-    if (!user) {
-      throw new Error("User not found");
-    }
-    res.json(user);
-  } catch (err) {
-    res.status(400).json({ error: err.message });
-  }
-};
