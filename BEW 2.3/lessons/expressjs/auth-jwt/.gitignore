@@ -1,0 +1,3 @@
+nodemon_modules/
+.env.*
+!.env.example
