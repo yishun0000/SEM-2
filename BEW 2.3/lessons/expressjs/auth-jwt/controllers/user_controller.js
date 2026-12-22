@@ -1,6 +1,5 @@
 const User = require("../models/User");
 const jwt = require("jsonwebtoken");
-require("dotenv").config();
 
 exports.register = async (req, res) => {
   try {
