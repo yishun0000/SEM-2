@@ -28,7 +28,7 @@ UserSchema.pre("save", function (next) {
   this.password = bcrypt.hashSync(this.password, 10); // replaces the password user input -> into a hashed string
 });
 
-UserSchema.methods.comparePassword = (password) => {
+UserSchema.methods.comparePassword = function (password) {
   return bcrypt.compareSync(password, this.password);
 };
 
