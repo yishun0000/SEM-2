@@ -28,7 +28,7 @@ exports.login = async (req, res) => {
 
 exports.me = async (req, res) => {
   try {
-    const user = await User.findById(req.user._id);
+    const user = await User.findById(req.user);
     if (!user) {
       throw new Error("User not found");
     }
